@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b104d">
+  <title>Box Of Joy Surprise Delivery</title>
+  <style>
+    :root {
+      --navy: #1b104d;
+      --purple: #6d28a8;
+      --lavender: #f2e2fb;
+      --pink: #fff7ff;
+      --ink: #21183f;
+      --muted: #716b7d;
+      --white: #ffffff;
+      --green: #159b58;
+      --border: #eadcf2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fff 0%, var(--pink) 55%, #f8edff 100%);
+    }
+    .announcement {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 3px 18px rgba(35, 15, 70, .08);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      border-radius: 12px;
+      flex: 0 0 auto;
+    }
+    .brand {
+      font-size: clamp(19px, 3vw, 27px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      padding: 0 16px 15px;
+    }
+    nav a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    nav a:hover { color: var(--purple); }
+    .hero {
+      max-width: 1120px;
+      margin: 28px auto 10px;
+      padding: 0 22px;
+      text-align: center;
+    }
+    .banner {
+      display: block;
+      width: 100%;
+      height: clamp(190px, 35vw, 360px);
+      object-fit: cover;
+      border-radius: 24px;
+      background: #f3e7fa;
+      box-shadow: 0 12px 30px rgba(40, 15, 75, .10);
+    }
+    .hero h1 {
+      color: var(--navy);
+      font-size: clamp(31px, 5vw, 54px);
+      margin: 34px 0 12px;
+      line-height: 1.12;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(17px, 2.5vw, 22px);
+      line-height: 1.5;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .section {
+      max-width: 1120px;
+      margin: 58px auto;
+      padding: 0 22px;
+    }
+    .section h2 {
+      color: var(--navy);
+      font-size: clamp(27px, 4vw, 39px);
+      margin: 0 0 24px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+    .product {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(45, 20, 75, .07);
+    }
+    .product img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 15px;
+      background: #f5edf8;
+      display: block;
+    }
+    .product h3 {
+      color: var(--navy);
+      font-size: 22px;
+      margin: 17px 0 8px;
+    }
+    .product p {
+      color: var(--muted);
+      margin: 0 0 15px;
+      line-height: 1.4;
+    }
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+    .quantity button {
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--lavender);
+      color: var(--purple);
+      font-size: 26px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .quantity button:hover { background: #e8cef8; }
+    .quantity output {
+      min-width: 18px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .order-section {
+      background: #f6e7fb;
+      border-radius: 28px;
+      padding: 30px;
+    }
+    .order-section h2 { margin-bottom: 20px; }
+    .bill {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      line-height: 1.65;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+    .bill-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    #billItems { white-space: pre-line; margin: 14px 0; }
+    .customer-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .customer-fields input, .customer-fields textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dfcce9;
+      border-radius: 12px;
+      font: inherit;
+      background: white;
+      color: var(--ink);
+    }
+    .customer-fields textarea {
+      grid-column: 1 / -1;
+      min-height: 86px;
+      resize: vertical;
+    }
+    .whatsapp {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 16px 25px;
+      background: var(--green);
+      color: white;
+      border: 0;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .whatsapp:hover { background: #0e844a; }
+    .note { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+    footer {
+      margin-top: 65px;
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 35px 18px;
+      line-height: 1.8;
+    }
+    footer strong { font-size: 21px; }
+    @media (max-width: 600px) {
+      .header-inner { padding: 12px 16px; }
+      .logo { width: 55px; height: 55px; }
+      nav { gap: 22px; padding-bottom: 14px; }
+      nav a { font-size: 15px; }
+      .section { margin: 42px auto; padding: 0 16px; }
+      .order-section { padding: 21px 16px; }
+      .product img { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">🎁 Box Of Joy Surprise Delivery — Make Every Moment Special!</div>
+
+  <header>
+    <div class="header-inner">
+      <img class="logo" src="logo.jpg.jpeg" alt="Box Of Joy logo">
+      <div class="brand">Box Of Joy Surprise Delivery</div>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#order">Your Order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img class="banner" src="banner.jpeg" alt="Box Of Joy surprise gifts banner">
+      <h1>Make Every Moment Special 💜</h1>
+      <p>Choose your favourite surprise gifts and send your order through WhatsApp.</p>
+    </section>
+
+    <section class="section" id="products">
+      <h2>🎀 Our Surprise Gifts</h2>
+      <div class="products">
+        <article class="product" data-name="Cake">
+          <img src="cake.jpeg" alt="Cake">
+          <h3>Cake</h3>
+          <p>Select the quantity you need.</p>
+          <div class="quantity">
+            <button type="button" class="minus" aria-label="Remove one Cake">−</button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="Add one Cake">+</button>
+          </div>
+        </article>
+
+        <article class="product" data-name="Photo Frame">
+          <img src="frame.jpeg" alt="Photo Frame">
+          <h3>Photo Frame</h3>
+          <p>Select the quantity you need.</p>
+          <div class="quantity">
+            <button type="button" class="minus" aria-label="Remove one Photo Frame">−</button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="Add one Photo Frame">+</button>
+          </div>
+        </article>
+
+        <article class="product" data-name="Rose Bouquet">
+          <img src="rose.jpeg" alt="Rose Bouquet">
+          <h3>Rose Bouquet</h3>
+          <p>Select the quantity you need.</p>
+          <div class="quantity">
+            <button type="button" class="minus" aria-label="Remove one Rose Bouquet">−</button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="Add one Rose Bouquet">+</button>
+          </div>
+        </article>
+
+        <article class="product" data-name="Chocolate Bouquet">
+          <img src="chocolate.jpeg" alt="Chocolate Bouquet">
+          <h3>Chocolate Bouquet</h3>
+          <p>Select the quantity you need.</p>
+          <div class="quantity">
+            <button type="button" class="minus" aria-label="Remove one Chocolate Bouquet">−</button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="Add one Chocolate Bouquet">+</button>
+          </div>
+        </article>
+
+        <article class="product" data-name="Printed Mug">
+          <img src="mug.jpeg" alt="Printed Mug">
+          <h3>Printed Mug</h3>
+          <p>Select the quantity you need.</p>
+          <div class="quantity">
+            <button type="button" class="minus" aria-label="Remove one Printed Mug">−</button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="Add one Printed Mug">+</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <h2>🛍️ Your Order Bill</h2>
+      <div class="bill" aria-live="polite">
+        <div class="bill-title">BOX OF JOY SURPRISE DELIVERY</div>
+        <div>Customer Order Details</div>
+        <div id="billItems">No products selected yet.</div>
+        <div><strong>Total Products:</strong> <span id="totalProducts">0</span></div>
+        <div><strong>Price:</strong> To be confirmed by the seller</div>
+      </div>
+      <div class="customer-fields">
+        <input id="customerName" type="text" placeholder="Your name">
+        <input id="customerPhone" type="tel" placeholder="Your phone number">
+        <textarea id="customerAddress" placeholder="Delivery address / special message"></textarea>
+      </div>
+      <button class="whatsapp" id="sendOrder" type="button">Send Order on WhatsApp</button>
+      <p class="note">Product prices and delivery charges will be confirmed by the seller on WhatsApp.</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Box Of Joy Surprise Delivery</strong><br>
+    WhatsApp: 0711274062<br>
+    Spreading Happiness with Every Surprise 💗
+  </footer>
+
+  <script>
+    const products = [...document.querySelectorAll(".product")];
+
+    function updateBill() {
+      const selected = products.map(card => ({
+        name: card.dataset.name,
+        quantity: Number(card.querySelector("output").textContent)
+      })).filter(item => item.quantity > 0);
+
+      const total = selected.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById("totalProducts").textContent = total;
+      document.getElementById("billItems").textContent = selected.length
+        ? selected.map(item => `${item.name} — ${item.quantity}`).join("\n")
+        : "No products selected yet.";
+    }
+
+    products.forEach(card => {
+      const output = card.querySelector("output");
+      card.querySelector(".plus").addEventListener("click", () => {
+        output.textContent = Number(output.textContent) + 1;
+        updateBill();
+      });
+      card.querySelector(".minus").addEventListener("click", () => {
+        output.textContent = Math.max(0, Number(output.textContent) - 1);
+        updateBill();
+      });
+    });
+
+    document.getElementById("sendOrder").addEventListener("click", () => {
+      const selected = products.map(card => ({
+        name: card.dataset.name,
+        quantity: Number(card.querySelector("output").textContent)
+      })).filter(item => item.quantity > 0);
+
+      if (!selected.length) {
+        alert("Please select at least one product.");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+
+      const message = [
+        "🎁 BOX OF JOY SURPRISE DELIVERY",
+        "",
+        "Customer Order Details",
+        `Name: ${name || "Not provided"}`,
+        `Phone: ${phone || "Not provided"}`,
+        `Address / Message: ${address || "Not provided"}`,
+        "",
+        "Selected Products:",
+        ...selected.map(item => `${item.name} — ${item.quantity}`),
+        "",
+        `Total Products: ${selected.reduce((sum, item) => sum + item.quantity, 0)}`,
+        "Price: To be confirmed",
+        "",
+        "Please confirm availability and total price. Thank you!"
+      ].join("\n");
+
+      const whatsappNumber = "94711274062";
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    updateBill();
+  </script>
+</body>
+</html>
